@@ -184,8 +184,9 @@ class UploadController extends BaseController
         $imagick = new \Imagick($originalImgFullPath);
         if ($imagick->getImageWidth() > $requestedWidth) {
             $ratio = $requestedWidth / $imagick->getImageWidth();
+            $height = max(1, (int)($imagick->getImageHeight() * $ratio));
 
-            $imagick->resizeImage($requestedWidth, $imagick->getImageHeight() * $ratio, $imagick::FILTER_LANCZOS, 1);
+            $imagick->resizeImage($requestedWidth, $height, $imagick::FILTER_LANCZOS, 1);
         }
 
         if ($stripImage) {

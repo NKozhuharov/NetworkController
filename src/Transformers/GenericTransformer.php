@@ -13,7 +13,7 @@ class GenericTransformer extends TransformerAbstract
      * @param  BaseModel|null  $model
      * @return array
      */
-    public function transform(BaseModel $model = null): array
+    public function transform(?BaseModel $model = null): array
     {
         if (!$model) {
             return [];

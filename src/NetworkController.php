@@ -310,7 +310,7 @@ abstract class NetworkController extends BaseController
                     //if the column is numeric, there is no explicit operator set, use the default %% operator
                     if (is_numeric($column)) {
                         $column = $operators;
-                        $operators = FilterOperators::FILTER_FULL_MATCH;
+                        $operators = FilterOperators::FILTER_FULL_MATCH->value;
                     }
                     if (method_exists($this->model, $column) && in_array($column, $this->model->getWith())) {
                         $relatedModel = $this->model->{$column}()->getRelated();
@@ -801,5 +801,5 @@ abstract class NetworkController extends BaseController
      * @param Request $request
      * @param int|null $id
      */
-    protected abstract function validateInput(Request $request, int $id = NULL);
+    protected abstract function validateInput(Request $request, ?int $id = NULL);
 }

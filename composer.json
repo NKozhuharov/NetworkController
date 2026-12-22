@@ -28,6 +28,14 @@
   "require-dev": {
     "orchestra/testbench": "^10.1.0"
   },
+  "autoload-dev": {
+    "psr-4": {
+      "Nevestul4o\\NetworkController\\Tests\\": "tests/"
+    }
+  },
+  "scripts": {
+    "test": "@php tests/run.php"
+  },
   "autoload": {
     "files": [
       "src/helpers.php"

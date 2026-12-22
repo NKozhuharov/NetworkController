@@ -14,6 +14,7 @@ transformers via Fractal, file and image upload helpers, ready-made auth control
 - File and Image Uploads
 - Auth Controllers (Login and Change Password)
 - GET Requests Reference
+- Testing
 - Contributing
 - License
 
@@ -142,6 +143,22 @@ For detailed documentation of the supported GET parameters (pagination, showMeta
 - [NetworkController GET Requests](./NetworkControllerGETRequests.md)
 
 These docs explain how to use parameters like page, limit, orderby, sort, filters, query, resolve, aggregate and how meta.route_info helps discover allowed values.
+
+## Testing
+
+Run the PHPUnit and Laravel Testbench suite from the package root.
+
+```bash
+composer install
+composer test
+```
+
+The HTTP tests use an in-memory SQLite database when `pdo_sqlite` is available.
+Otherwise, `composer test` uses `pdo_pgsql` and `pg_virtualenv` to start a temporary
+PostgreSQL cluster and remove it after the run. Both paths use temporary tables.
+
+Run `vendor/bin/phpunit --testsuite Unit` for the database-free tests, or
+`composer test -- --filter NetworkControllerTest` to run only the controller tests.
 
 ## Contributing
 Issues and pull requests are welcome. Please follow the conventional code style and include tests where possible.
